@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOR CYCLE — Python интерактивті сабағы</title>
+<style>
+:root{--navy:#10264a;--blue:#2563eb;--cyan:#38bdf8;--bg:#f3f7fc;--ink:#17243b;--muted:#64748b;--line:#dce6f2;--white:#fff;--green:#0f9f6e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.6}
+header{background:linear-gradient(120deg,#10264a,#174b86);color:white;padding:28px max(22px,calc((100% - 1180px)/2));}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-weight:900;letter-spacing:2px;font-size:14px;color:#9bdcff}
+.hero{padding:35px 0 24px;max-width:750px}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:12px 0}.hero p{color:#d8e9ff;font-size:17px;max-width:650px}
+.badge{display:inline-block;border:1px solid #7cb9ed;border-radius:30px;padding:5px 12px;font-size:12px;color:#d9f3ff}
+.progress-wrap{max-width:1180px;margin:18px auto 0;padding:0 22px}.progress-card{background:white;border:1px solid var(--line);border-radius:15px;padding:15px 18px;display:flex;align-items:center;gap:15px;box-shadow:0 5px 18px #18345c0b}.bar{height:9px;background:#e8eff8;border-radius:10px;flex:1;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:.3s}
+.layout{max-width:1180px;margin:22px auto;padding:0 22px 50px;display:grid;grid-template-columns:230px 1fr;gap:22px}
+nav{background:white;border:1px solid var(--line);border-radius:16px;padding:12px;height:max-content;position:sticky;top:15px}
+nav button{width:100%;text-align:left;border:0;background:transparent;padding:12px;border-radius:10px;color:#40516b;font-weight:650;cursor:pointer;margin:2px 0}
+nav button.active,nav button:hover{background:#eaf3ff;color:#1554b5}
+main{min-width:0}.panel{display:none;background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 8px 25px #18345c08}.panel.active{display:block}
+h2{font-size:27px;margin:0 0 8px;color:var(--navy)}h3{color:var(--navy);margin:24px 0 8px}.lead{color:var(--muted);margin-top:0}
+.callout{background:#eef6ff;border-left:4px solid var(--blue);padding:14px 16px;border-radius:10px;margin:16px 0}
+code{background:#eef2f8;padding:2px 6px;border-radius:5px;color:#174b86}pre{background:#0d1b2e;color:#d9edff;padding:18px;border-radius:12px;overflow:auto;font-size:14px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fbfdff}.tile h3{margin:0 0 6px;font-size:17px}.muted{color:var(--muted)}
+button.primary,.run{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 17px;font-weight:700;cursor:pointer}.run{background:var(--green)}button.secondary{background:#eaf1fa;color:#21436d;border:0;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:650}
+.editor{width:100%;min-height:190px;background:#0d1b2e;color:#d9edff;border:0;border-radius:12px;padding:16px;font:14px/1.65 ui-monospace,Consolas,monospace;resize:vertical;outline:2px solid transparent}.editor:focus{outline-color:#60a5fa}.output{background:#101d30;color:#b8f4d4;border-radius:10px;min-height:60px;padding:14px;white-space:pre-wrap;font:14px/1.6 ui-monospace,Consolas,monospace;margin-top:12px}
+.task{border:1px solid var(--line);border-radius:13px;padding:16px;margin:14px 0}.task textarea{width:100%;min-height:100px;margin:10px 0}.feedback{font-weight:700;margin-top:8px}.video{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px;border:1px solid var(--line);border-radius:12px;margin:12px 0}.video a{color:#1d5fbe;font-weight:700;text-decoration:none}
+footer{text-align:center;color:#789;padding:10px 20px 35px;font-size:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:repeat(2,1fr)}nav button{font-size:13px;padding:9px}.grid{grid-template-columns:1fr}.progress-card{flex-wrap:wrap}.progress-card .bar{flex-basis:100%;order:3}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">INFO LAB · PYTHON</div><span class="badge">10–11 СЫНЫП · ҰБТ ДАЙЫНДЫҚ</span></div>
+ <div class="hero"><span class="badge">ИНТЕРАКТИВТІ САБАҚ</span><h1>FOR CYCLE</h1><p>Python тіліндегі for циклін нөлден үйрен. Түсін, мысалдарды орында, кодты өзің жаз және біліміңді тексер.</p></div>
+</header>
+<div class="progress-wrap"><div class="progress-card"><strong>Сабақ барысы</strong><div class="bar"><span id="progress"></span></div><strong id="progressText">0%</strong></div></div>
+<div class="layout">
+<nav>
+ <button class="active" data-tab="intro">📘 Түсіндіру</button>
+ <button data-tab="range">🔢 range() функциясы</button>
+ <button data-tab="examples">💡 Мысалдар</button>
+ <button data-tab="video">🎥 Видео сабақ</button>
+ <button data-tab="compiler">💻 Онлайн компилятор</button>
+ <button data-tab="tasks">✍️ Тапсырмалар</button>
+ <button data-tab="quiz">🧠 Тест</button>
+</nav>
+<main>
+<section class="panel active" id="intro">
+<h2>1. FOR циклі дегеніміз не?</h2><p class="lead">For циклі — белгілі бір әрекетті бірнеше рет қайталап орындауға арналған цикл.</p>
+<div class="callout"><b>Есте сақта:</b> Егер қайталану саны белгілі болса, көбіне <code>for</code> циклі қолданылады.</div>
+<h3>Синтаксисі</h3>
+<pre>for айнымалы in range(қайталау_саны):
+    орындалатын_команда</pre>
+<p><code>for</code> — циклді бастайды; <code>i</code> — цикл айнымалысы; <code>range()</code> — қайталану аралығын береді; қос нүктеден кейінгі команда шегініспен жазылады.</p>
+<h3>Қарапайым мысал</h3><pre>for i in range(5):
+    print("Сәлем!", i)</pre>
+<p>Нәтижесінде команда 5 рет орындалады. <code>i</code> мәндері 0, 1, 2, 3, 4 болады.</p>
+<div class="callout">Маңызды: Python-да шегініс (әдетте 4 бос орын) цикл денесін анықтайды. Шегініс болмаса, қате шығады.</div>
+<button class="primary mark" data-mark="intro">Тақырыпты оқыдым ✓</button>
+</section>
+<section class="panel" id="range">
+<h2>2. range() функциясы</h2><p class="lead">range() цикл неше рет және қандай ретпен орындалатынын анықтайды.</p>
+<div class="tile"><h3>① range(stop)</h3><p>0-ден басталып, stop мәніне дейін барады. Соңғы сан кірмейді.</p><pre>for i in range(4):
+    print(i)
+# 0 1 2 3</pre></div>
+<div class="tile"><h3>② range(start, stop)</h3><p>start мәнінен басталады, stop мәніне жетпей тоқтайды.</p><pre>for i in range(2, 6):
+    print(i)
+# 2 3 4 5</pre></div>
+<div class="tile"><h3>③ range(start, stop, step)</h3><p>step — қадам мөлшері.</p><pre>for i in range(2, 11, 2):
+    print(i)
+# 2 4 6 8 10</pre></div>
+<div class="callout"><b>ҰБТ-да жиі кездеседі:</b> range(1, 5) → 1, 2, 3, 4. Тоқтау шегі есепке кірмейді.</div>
+<button class="primary mark" data-mark="range">Тақырыпты оқыдым ✓</button>
+</section>
+<section class="panel" id="examples">
+<h2>3. Мысалдар</h2><p class="lead">Кодты оқып, нәтижесін болжа. Кейін компиляторда тексер.</p>
+<div class="task"><h3>Мысал 1. 1-ден 5-ке дейін шығару</h3><pre>for i in range(1, 6):
+    print(i)</pre><p><b>Түсіндіру:</b> i айнымалысы 1, 2, 3, 4, 5 мәндерін қабылдайды.</p></div>
+<div class="task"><h3>Мысал 2. Сандардың қосындысы</h3><pre>s = 0
+for i in range(1, 6):
+    s += i
+print(s)  # 15</pre><p><b>Түсіндіру:</b> Әр айналымда i мәні s айнымалысына қосылады.</p></div>
+<div class="task"><h3>Мысал 3. Кері бағытта санау</h3><pre>for i in range(5, 0, -1):
+    print(i)
+# 5 4 3 2 1</pre><p><b>Түсіндіру:</b> Қадам -1 болғандықтан, сандар кеміп отырады.</p></div>
+<div class="task"><h3>Мысал 4. Кірістірілген цикл</h3><pre>for i in range(1, 4):
+    for j in range(1, 3):
+        print(i, j)</pre><p><b>Түсіндіру:</b> Ішкі цикл сыртқы циклдің әр айналымында толық орындалады.</p></div>
+<button class="primary mark" data-mark="examples">Мысалдарды оқыдым ✓</button>
+</section>
+<section class="panel" id="video">
+<h2>4. Видео сабақтар</h2><p class="lead">Төмендегі сілтемелер тақырыпқа сәйкес видео іздеу нәтижелерін ашады.</p>
+<div class="video"><div><b>Видео 1. Python for циклі — қазақша түсіндіру</b><div class="muted">For циклінің негіздері</div></div><a target="_blank" href="https://www.youtube.com/results?search_query=Python+for+циклі+қазақша">▶ Көру</a></div>
+<div class="video"><div><b>Видео 2. range() функциясы</b><div class="muted">start, stop, step параметрлері</div></div><a target="_blank" href="https://www.youtube.com/results?search_query=Python+range+функциясы+қазақша">▶ Көру</a></div>
+<div class="video"><div><b>Видео 3. Кірістірілген for циклі</b><div class="muted">Nested loops</div></div><a target="_blank" href="https://www.youtube.com/results?search_query=Python+кірістірілген+for+циклі">▶ Көру</a></div>
+<div class="callout">Мұғалімге: осы бөлімдегі сілтемелерді өз видео сабақтарыңыздың нақты сілтемелерімен алмастыруға болады.</div>
+<button class="primary mark" data-mark="video">Видео бөлімін қарадым ✓</button>
+</section>
+<section class="panel" id="compiler">
+<h2>5. Онлайн Python компиляторы</h2><p class="lead">Кодты редакторға жазып, «Іске қосу» батырмасын бас. Python іске қосылуы үшін интернет қажет.</p>
+<textarea class="editor" id="code" spellcheck="false">for i in range(1, 6):
+    print(i)</textarea>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="run" id="run">▶ Іске қосу</button><button class="secondary" id="reset">Бастапқы код</button></div>
+<div class="output" id="output">Нәтиже осы жерде көрсетіледі…</div>
+<button class="primary mark" data-mark="compiler" style="margin-top:15px">Компиляторды қолданып көрдім ✓</button>
+</section>
+<section class="panel" id="tasks">
+<h2>6. Практикалық тапсырмалар</h2><p class="lead">Алдымен өзің орында. Жауабыңды тексеру батырмасын бас.</p>
+<div class="task"><b>1-тапсырма · Жеңіл</b><p>Экранға 1-ден 10-ға дейінгі сандарды шығаратын циклдегі range() параметрін жаз.</p><input id="a1" placeholder="Мысалы: range(...)"><button class="secondary" onclick="checkText('a1',['range(1, 11)','1, 11'],'f1')">Тексеру</button><div class="feedback" id="f1"></div></div>
+<div class="task"><b>2-тапсырма · Орташа</b><p>2, 4, 6, 8, 10 сандарын шығару үшін дұрыс range() жазыңыз.</p><input id="a2" placeholder="range(...)"><button class="secondary" onclick="checkText('a2',['range(2, 11, 2)','2, 11, 2'],'f2')">Тексеру</button><div class="feedback" id="f2"></div></div>
+<div class="task"><b>3-тапсырма · Орташа</b><p>1-ден 5-ке дейінгі сандардың қосындысын табатын кодта бастапқы қосындыны қандай мәнге теңестіреміз?</p><input id="a3" placeholder="Жауабы"><button class="secondary" onclick="checkText('a3',['0'],'f3')">Тексеру</button><div class="feedback" id="f3"></div></div>
+<div class="task"><b>4-тапсырма · ҰБТ деңгейі</b><p>Кодтың нәтижесін анықта: <code>s=0; for i in range(1,5): s+=i; print(s)</code></p><input id="a4" placeholder="Нәтиже"><button class="secondary" onclick="checkText('a4',['10'],'f4')">Тексеру</button><div class="feedback" id="f4"></div></div>
+<button class="primary mark" data-mark="tasks">Тапсырмаларды орындадым ✓</button>
+</section>
+<section class="panel" id="quiz">
+<h2>7. Білімді тексеру</h2><p class="lead">5 сұраққа жауап бер. Соңында нәтижең шығады.</p>
+<form id="quizForm">
+<div class="task"><b>1. for циклі не үшін қолданылады?</b><p><label><input type="radio" name="q1" value="a"> Мәліметті сақтау</label><br><label><input type="radio" name="q1" value="b"> Әрекетті қайталау</label><br><label><input type="radio" name="q1" value="c"> Файл ашу</label></p></div>
+<div class="task"><b>2. range(5) қандай сандарды береді?</b><p><label><input type="radio" name="q2" value="a"> 1,2,3,4,5</label><br><label><input type="radio" name="q2" value="b"> 0,1,2,3,4</label><br><label><input type="radio" name="q2" value="c"> 0,1,2,3,4,5</label></p></div>
+<div class="task"><b>3. range(2, 6) соңғы қандай санды береді?</b><p><label><input type="radio" name="q3" value="a"> 5</label><br><label><input type="radio" name="q3" value="b"> 6</label><br><label><input type="radio" name="q3" value="c"> 2</label></p></div>
+<div class="task"><b>4. range(1, 10, 2) қадамы нешеге тең?</b><p><label><input type="radio" name="q4" value="a"> 1</label><br><label><input type="radio" name="q4" value="b"> 10</label><br><label><input type="radio" name="q4" value="c"> 2</label></p></div>
+<div class="task"><b>5. Цикл денесі қалай белгіленеді?</b><p><label><input type="radio" name="q5" value="a"> Жақшамен</label><br><label><input type="radio" name="q5" value="b"> Шегініспен</label><br><label><input type="radio" name="q5" value="c"> Тырнақшамен</label></p></div>
+<button class="primary" type="submit">Нәтижені тексеру</button>
+</form><div class="callout" id="quizResult" aria-live="polite">Жауаптарыңды белгілеп болған соң тексер.</div>
+</section>
+</main></div>
+<footer>INFO LAB · Python бағдарламалау негіздері · FOR CYCLE</footer>
+<script>
+const tabs=[...document.querySelectorAll('nav button')], panels=[...document.querySelectorAll('.panel')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));panels.forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');}));
+let completed=new Set();document.querySelectorAll('.mark').forEach(b=>b.addEventListener('click',()=>{completed.add(b.dataset.mark);document.getElementById('progress').style.width=(completed.size/6*100)+'%';document.getElementById('progressText').textContent=Math.round(completed.size/6*100)+'%';b.textContent='Белгіленді ✓';}));
+function checkText(id,answers,out){let v=document.getElementById(id).value.trim().toLowerCase().replace(/\s+/g,' ');let ok=answers.some(a=>a.toLowerCase().replace(/\s+/g,' ')===v);let el=document.getElementById(out);el.textContent=ok?'Дұрыс! Жарайсың.':'Әлі дұрыс емес. Теорияны қарап, қайта байқап көр.';el.style.color=ok?'#0f9f6e':'#d97706';}
+document.getElementById('quizForm').addEventListener('submit',e=>{e.preventDefault();let ans={q1:'b',q2:'b',q3:'a',q4:'c',q5:'b'},score=0;for(let k in ans){let v=document.querySelector('input[name="'+k+'"]:checked');if(v&&v.value===ans[k])score++;}document.getElementById('quizResult').innerHTML='<b>Нәтиже: '+score+'/5 ('+(score*20)+'%)</b><br>'+(score===5?'Өте жақсы! Тақырыпты меңгердің.':score>=3?'Жақсы нәтиже! Қателеріңді қайталап шық.':'Теорияны қайта қарап, тағы бір рет орында.');});
+document.getElementById('reset').addEventListener('click',()=>{document.getElementById('code').value='for i in range(1, 6):\n    print(i)';document.getElementById('output').textContent='Нәтиже осы жерде көрсетіледі…';});
+let pyReady=null;
+document.getElementById('run').addEventListener('click',async()=>{let out=document.getElementById('output');out.textContent='Python іске қосылуда…';try{if(!pyReady)pyReady=loadPy();let py=await pyReady;let code=document.getElementById('code').value;let result=await py.runPythonAsync("import sys, io\n_buf = io.StringIO()\nsys.stdout = _buf\ntry:\n exec("+JSON.stringify(code)+")\nexcept Exception as e:\n print(type(e).__name__ + ': ' + str(e))\nsys.stdout = sys.__stdout__\n_buf.getvalue()");out.textContent=result||'(Бағдарлама орындалды, экранға нәтиже шығарылмады.)';}catch(err){out.textContent='Іске қосу қатесі: '+err.message;}});
+async function loadPy(){if(!window.loadPyodide){await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s);});}return await loadPyodide();}
+</script>
+</body></html>
